@@ -1,12 +1,3 @@
-# CreateSpells
-
-
-|Version	|Date	        |Authors	|Description	|Changelog
-|---------	|--------------	|--------	|--------	|--------	|
-|1.0		|               |Rosa Gini	|Draft in the form of a README.txt file	| |
-|2.0	        |20 July 2020	|Rosa Gini	|Revision after review of Roel Elbers	| |
-|3.0	        |21 July 2020	|Rosa Gini and Roel Elbers	|	|Updated context|
-|5.0	        |31 Aug 2020	|Olga Paoletti	|Changes after development of premilinary version	|Added ‘dataset’ as input parameter, and specified that the output1 needs to be assigned when calling the function|
 
 ## Context
 Unit of observation may have multiple observation periods, during which they may be observed by different observers. An example would be the records of the OBSERVATION_PERIODS of the ConcePTION CDM.
