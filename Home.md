@@ -8,7 +8,7 @@ This function is designed to select observation window for participation of each
 
 ## Purpose
 CreateSpells takes as input a dataset with multiple time windows per unit of observation. Multiple categories of time windows may be recorded per unit, and time windows of the same unit may overlap, even within the same category.
-The purpose of the function is creating a dataset where the time windows of the each person and category are disjoint (a time window which is disjoint form the others is called spell). Additionally, a category  ‘_overall’ is added, where time windows are processed regardless of their category. As an option, overlap of pairs of categories are also processed: each pair will be associated to spells where both values are recorded.
+The purpose of the function is creating a dataset where the time windows of the each person and category are disjoint (a time window which is disjoint form the others is called <i>spell</i>). Additionally, a category  '_overall' is added, where time windows are processed regardless of their category. As an option, overlap of pairs of categories are also processed: each pair will be associated to spells where both values are recorded.
 
 ## Structure of input data
 
@@ -51,16 +51,14 @@ A dataset with multiple rows per unit of observation each containing a start dat
   - Sort dataset per id, category and start_date
   - Gen spell_num =1 for the first row of each id, category
   - For each id, category, generate spell_num for row>1,in the following way: 
-•	Generate maxenddateprevious=max(end_date) before the current row
-•	set spell_num equal 
-- to spell_num of the previous row if start_date of the row <= (maxenddateprevious +1)
-- spell_num + 1otherwise
+    - Generate maxenddateprevious=max(end_date) before the current row
+    -  set spell_num equal to spell_num of the previous row if start_date of the row <= (maxenddateprevious +1), to spell_num + 1 otherwise
 - Generate spell_start_date and spell_end_date as the minimum start_date and maximum end_date,, respectively, per id, category and spell_num
 - This is the dataset to be kept in memory (output 1)
-- If overlap=TRUE
+- If overlap is TRUE
   - Create the list of pairs of categories
-  - For each pair of values A and B, create two temporary datasets: output1 restricted to category A, and output1 restricted to category B; in the two copies rename entry_spell as entry_spell_category_A, etc
-  - Perform a join multi-to-multi of the two datasets, identifying the same id and the condition 
+  - For each pair of values A and B, create two temporary datasets: outputA restricted to category A, and outputB restricted to category B; in the two copies rename entry_spell as entry_spell_category_A, etc
+  - Perform a join many-to-many of the two datasets, identifying the same id and the condition 
 (entry_spell_category_A<=exit_spell_category_B AND exit_spell_category_A>=entry_spell_category_B) OR (entry_spell_category_B<exit_spell_category_A AND exit_spell_category_B>=entry_spell_category_A
   - generate entry_spell as max(entry_spell_category_A,entry_spell_category_B)
   - generate exit_spell as min(exit_spell_category_A,exit_spell_category_B)
