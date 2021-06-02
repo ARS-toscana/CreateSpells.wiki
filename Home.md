@@ -42,15 +42,22 @@ A dataset with multiple rows per unit of observation each containing a start dat
 
 
 ## Action
+
+- Transform from YYMMDD int/char to date
 - Check that 
   - start_date never missing
   - end_date never missing (or replace it with the default date if the option is specified)
   - end_date always >= start_date
-- If there are more than one categories, create a copy of the dataset and replace its category with ‘_overall’, append the dataset to the original one; otherwise, replace ‘category’ with ‘_overall’
+  - in case overlap is TRUE:
+    - more than one category
+- Exclude periods with the start date after the end date
+- In case the optional parameter "category" is specified:
+  - If there are more than one categories, create a copy of the dataset and replace its categories with ‘_overall’, append the dataset to the original one; otherwise, replace ‘category’ with ‘_overall’
+  - Sort dataset by id, category, start_date, and end_date *
+- Generate an integer row id for each observation period stratifying by id and category *
 - Create spell_num the identifier of the spell
-  - Sort dataset per id, category and start_date
   - Gen spell_num =1 for the first row of each id, category
-  - For each id, category, generate spell_num for row>1,in the following way: 
+  - For each id, category, generate spell_num for row>1, in the following way: 
     - Generate maxenddateprevious=max(end_date) before the current row
     -  set spell_num equal to spell_num of the previous row if start_date of the row <= (maxenddateprevious +1), to spell_num + 1 otherwise
 - Generate spell_start_date and spell_end_date as the minimum start_date and maximum end_date,, respectively, per id, category and spell_num
