@@ -23,7 +23,7 @@ A dataset with multiple rows per unit of observation each containing a start dat
 - category_is_numeric: (optional) default FALSE. If  TRUE, the variable category is an integer.
 - replace_missing_end_date: (optional). When specified, it contains a date to replace end_date when it is missing.
 - overlap: (optional) default FALSE. If TRUE, overlaps of pairs of categories are processed as well.
-- only_overlaps: (optional) if only_overlaps TRUE, calculate only the overlaps on the input dataset without calculating the spells
+- only_overlaps: (optional) if only_overlaps TRUE, skip the calculation the spells
 - dataset_overlap: (optional) if overlap TRUE, the name of the file containing the overlap dataset
 
 
