@@ -20,7 +20,6 @@ A dataset with multiple rows per unit of observation each containing a start dat
 - start_date: variable containing the start date
 - end_date: variable containing the end date
 - category (optional): categorical variable
-- category_is_numeric: (optional) default FALSE. If  TRUE, the variable category is an integer.
 - replace_missing_end_date: (optional). When specified, it contains a date to replace end_date when it is missing.
 - overlap: (optional) default FALSE. If TRUE, overlaps of pairs of categories are processed as well.
 - only_overlaps: (optional) if only_overlaps TRUE, skip the calculation the spells
