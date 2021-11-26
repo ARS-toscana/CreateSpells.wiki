@@ -2,13 +2,13 @@
 
 ## Context
 Units of observation may have multiple observation periods, during which they may be observed by different observers. An example would be the records of the OBSERVATION_PERIODS of the ConcePTION CDM.
-This function is not designed to be used to compute episode of treatment: for that functionality, which is much more sophisticated, we recommend the package AdhereR.
+This function is not designed to be used to compute episodes of treatment: for that functionality, which is much more sophisticated, we recommend the package AdhereR.
 This function is designed to select an observation window for the participation of each unit of observation in the study, see recommendation C.4 in Table 2 in  (Wang SV, Schneeweiss S, Berger ML, Brown J, de Vries F, Douglas I, et al. Reporting to Improve Reproducibility and Facilitate Validity Assessment for Healthcare Database Studies V1.0. Pharmacoepidemiol Drug Saf. 2017 Sep;26(9):1018–32.)
 
 
 ## Purpose
 CreateSpells takes as input a dataset with multiple time windows per unit of observation. Multiple categories of time windows may be recorded per unit, and time windows of the same unit may overlap, even within the same category.
-The purpose of the function is to create a dataset where the time windows of each person and category are disjoint (a time window that is disjoint from the others is called <i>spell</i>). Additionally, a category  '_overall' is added, where time windows are processed regardless of their category. As an option, the overlap of pairs of categories is also processed: each pair will be associated with spells where both values are recorded.
+The purpose of the function is to create a dataset where the time windows of each person and category are disjoint (a time window that is disjoint from the others is called <i>spell</i>). Additionally, a category '_overall' is added, where time windows are processed regardless of their category. As an option, the overlap of pairs of categories is also processed: each pair will be associated with spells where both values are recorded.
 
 ## Structure of input data
 
@@ -22,8 +22,8 @@ A dataset with multiple rows per unit of observation each containing a start dat
 - category (optional): categorical variable
 - replace_missing_end_date: (optional). When specified, it contains a date to replace end_date when it is missing.
 - overlap: (optional) default FALSE. If TRUE, overlaps of pairs of categories are processed as well.
-- only_overlaps: (optional) if only_overlaps TRUE, skip the calculation the spells
-- dataset_overlap: (optional) if overlap TRUE, the name of the file containing the overlap dataset
+- only_overlaps: (optional) if only_overlaps is TRUE, skip the calculation the spells
+- dataset_overlap: (optional) if overlap is TRUE, dataset_overlap contains the name of the file where the function must store the overlap dataset at the end of the execution
 
 
 ## Structure of output data
