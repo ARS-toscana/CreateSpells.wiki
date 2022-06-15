@@ -24,6 +24,7 @@ A dataset with multiple rows per unit of observation each containing a start dat
 - overlap: (optional) default FALSE. If TRUE, overlaps of pairs of categories are processed as well.
 - only_overlaps: (optional) if only_overlaps is TRUE, skip the calculation the spells
 - dataset_overlap: (optional) if overlap is TRUE, dataset_overlap contains the name of the file where the function must store the overlap dataset at the end of the execution
+-gap_allowed: a number corrisponding to the number of days allowed between spells
 
 
 ## Structure of output data
